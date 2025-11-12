@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: k6-scheduled-load-test
+spec:
+  # Run every day at 2 AM
+  schedule: "0 2 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 3600
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app: k6-load-test
+        spec:
+          restartPolicy: Never
+          containers:
+          - name: k6
+            image: grafana/k6:latest
+            command: ["k6", "run", "/scripts/load-test.js"]
+            env:
+            - name: BASE_URL
+              value: "http://nodejs-app-service.default.svc.cluster.local"
+            - name: USE_INGRESS
+              value: "false"
+            - name: INGRESS_URL
+              value: "http://nodejs-app.local"
+            volumeMounts:
+            - name: k6-script
+              mountPath: /scripts
+            resources:
+              requests:
+                cpu: 500m
+                memory: 512Mi
+              limits:
+                cpu: 1000m
+                memory: 1Gi
+          volumes:
+          - name: k6-script
+            configMap:
+              name: k6-test-script

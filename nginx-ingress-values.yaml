@@ -1,0 +1,67 @@
+controller:
+  # NodeSelector to force scheduling on nginx-specific nodes
+  nodeSelector:
+    workload-type: nginx
+
+  # Tolerations to allow scheduling on tainted nginx nodes
+  tolerations:
+  - key: "workload"
+    operator: "Equal"
+    value: "nginx"
+    effect: "NoSchedule"
+
+  # Service configuration
+  service:
+    type: LoadBalancer
+    annotations:
+      service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+      service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
+
+  # Replica count
+  replicaCount: 2
+
+  # Resources
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+  # Autoscaling
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+
+  # Metrics
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: false
+
+  # Pod annotations for Prometheus
+  podAnnotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "10254"
+
+# Default backend configuration
+defaultBackend:
+  enabled: true
+  nodeSelector:
+    workload-type: nginx
+  tolerations:
+  - key: "workload"
+    operator: "Equal"
+    value: "nginx"
+    effect: "NoSchedule"
+  resources:
+    requests:
+      cpu: 10m
+      memory: 20Mi
+    limits:
+      cpu: 20m
+      memory: 40Mi
