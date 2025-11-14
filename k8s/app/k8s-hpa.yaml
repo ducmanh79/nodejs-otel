@@ -9,7 +9,7 @@ spec:
     kind: Deployment
     name: nodejs-app
   minReplicas: 3
-  maxReplicas: 10
+  maxReplicas: 3
   metrics:
   - type: Resource
     resource:

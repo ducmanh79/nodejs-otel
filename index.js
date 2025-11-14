@@ -6,6 +6,16 @@ const { trace, context } = require('@opentelemetry/api');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const logsAPI = require('@opentelemetry/api-logs');
+const otelLogger = logsAPI.logs.getLogger('nodejs-app');
+
+otelLogger.emit({
+  body: 'Health check called',
+  severityNumber: 9,
+  severityText: 'INFO',
+  attributes: { endpoint: '/health' }
+});
+
 const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || 'info',
   format: winston.format.combine(

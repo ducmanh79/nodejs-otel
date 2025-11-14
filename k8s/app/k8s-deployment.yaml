@@ -24,7 +24,7 @@ spec:
       #   effect: "NoSchedule"
       containers:
       - name: nodejs-app
-        image: docker.io/dma799/devops-lab-1:2
+        image: docker.io/dma799/devops-lab-1:4
         ports:
         - containerPort: 3000
         env:
@@ -39,12 +39,13 @@ spec:
         - name: LOG_LEVEL
           value: "info"
         resources:
+        resources:
           requests:
-            memory: "100Mi"
-            cpu: "10m"
-          limits:
             memory: "200Mi"
-            cpu: "50m"
+            cpu: "100m"
+          limits:
+            memory: "400Mi"
+            cpu: "500m"
         livenessProbe:
           httpGet:
             path: /health

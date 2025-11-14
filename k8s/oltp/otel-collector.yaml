@@ -51,22 +51,22 @@ data:
         resource_to_telemetry_conversion:
           enabled: true
       
-      # Logs to Loki - CORRECTED CONFIGURATION
-      loki:
-        endpoint: http://loki:3100/loki/api/v1/push
-        tls:
-          insecure: true
-        headers:
-          "X-Scope-OrgID": "1"
-        default_labels_enabled:
-          exporter: true
-          level: true
+      # # Logs to Loki - CORRECTED CONFIGURATION
+      # loki:
+      #   endpoint: http://loki:3100/loki/api/v1/push
+      #   tls:
+      #     insecure: true
+      #   headers:
+      #     "X-Scope-OrgID": "1"
+      #   default_labels_enabled:
+      #     exporter: true
+      #     level: true
       
-      # Alternative Loki configuration using otlphttp
-      otlphttp/logs:
-        endpoint: http://loki:3100/otlp
-        tls:
-          insecure: true
+      # # Alternative Loki configuration using otlphttp
+      # otlphttp/logs:
+      #   endpoint: http://loki:3100/otlp
+      #   tls:
+      #     insecure: true
       
       # Debug logging
       logging:
